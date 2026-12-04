@@ -132,28 +132,25 @@ The application provides backend operations for bus and booking management.
 
 ## 9. Screenshots
 
-The following screenshots demonstrate the main features of the Bus Booking System.
 
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
+### 1. Home Page
+![Home Page](screenshots/home-page.png)
 
-### Bus Search
+### 2. Bus Search Page
 ![Bus Search](screenshots/bus-search.png)
 
-### Available Buses
+### 3. Available Buses
 ![Available Buses](screenshots/available-buses.png)
 
-### Seat Selection
+### 4. Seat Selection
 ![Seat Selection](screenshots/seat-selection.png)
 
-### Ticket Booking
+### 5. Ticket Booking
 ![Ticket Booking](screenshots/ticket-booking.png)
 
-### Booking Details
-![Booking Details](screenshots/booking-details.png)
-
-### Booking Reports
+### 6. Booking Reports
 ![Booking Reports](screenshots/booking-reports.png)
+
 
 ## 10. Project Resources
 
