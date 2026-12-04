@@ -134,22 +134,22 @@ The application provides backend operations for bus and booking management.
 
 
 ### 1. Home Page
-![Home Page](screenshots/home-page.png)
+ <img width="1905" height="912" alt="home-page" src="https://github.com/user-attachments/assets/c81f69f8-80c2-4d33-8bd7-5b3e48da3c61" />
 
 ### 2. Bus Search Page
-![Bus Search](screenshots/bus-search.png)
+<img width="1897" height="456" alt="bus-search" src="https://github.com/user-attachments/assets/49f1b6da-7d26-422c-aa16-90f373a91edb" />
 
 ### 3. Available Buses
-![Available Buses](screenshots/available-buses.png)
+<img width="1917" height="912" alt="available-buses" src="https://github.com/user-attachments/assets/f47d5647-b4de-476d-96a8-7dc411c6cd0e" />
 
 ### 4. Seat Selection
-![Seat Selection](screenshots/seat-selection.png)
+<img width="1906" height="920" alt="seat-selection" src="https://github.com/user-attachments/assets/0424038f-fb94-4f4b-8270-cc33e2c6e19c" />
 
 ### 5. Ticket Booking
-![Ticket Booking](screenshots/ticket-booking.png)
+<img width="800" height="340" alt="ticket-booking" src="https://github.com/user-attachments/assets/2a9004b2-c3ba-4039-b70d-43d66af9a3b0" />
 
 ### 6. Booking Reports
-![Booking Reports](screenshots/booking-reports.png)
+<img width="1897" height="905" alt="booking-reports" src="https://github.com/user-attachments/assets/3496923f-a6ad-4e9b-8eda-43229709209b" />
 
 
 ## 10. Project Resources
