@@ -1,244 +1,174 @@
- # Bus Booking System
+# Bus Booking System
 
-## Project Overview
+A web-based Bus Booking System developed using Java, Spring Boot, MySQL, HTML, CSS, JavaScript and Bootstrap.
 
-The **Bus Booking System** is a web-based application developed using Java, Spring Boot, and MySQL. It provides an easy and efficient platform for searching buses, checking seat availability, selecting seats, booking tickets, and managing passenger bookings.
+The Bus Booking System allows users to explore available buses, search routes, select travel dates, choose seats, book tickets and manage their bookings.
 
-The system simplifies the bus reservation process by providing route-based bus searching, seat selection, booking management, and report generation through a user-friendly interface.
+## 1. Key Features
 
-## Key Features
-
-- Search buses based on source, destination, and travel date.
-- View available buses and routes.
-- Display bus details, departure time, arrival time, and ticket fare.
-- Check real-time seat availability within the application.
-- Filter buses by AC / Non-AC and sleeper / seater.
-- Sort buses based on departure time and ticket price.
-- View the bus seat layout.
-- Select preferred seats.
+- Interactive dashboard displaying booking information.
+- Browse available buses.
+- Search buses based on source, destination and journey date.
+- View bus details and availability.
+- Select available seats.
 - Book bus tickets.
-- View all booking details.
-- Update existing bookings.
-- Cancel bookings.
-- Search bookings by passenger details.
-- Generate booking reports.
-- Filter bookings by route and travel date.
-- Prevent duplicate seat bookings for the same bus and travel date.
-- Validate passenger and booking details.
-- Responsive and user-friendly interface.
+- Automatic calculation of total ticket amount.
+- View and manage bookings.
+- Update or cancel bookings.
+- Prevent duplicate seat bookings.
+- Display booking details and reports.
 
-## Technologies Used
+## 2. Technologies Used
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
-- Bootstrap 5
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| UI Framework | Bootstrap |
+| Backend | Java, Spring Boot |
+| Database | MySQL |
+| ORM | Spring Data JPA / Hibernate |
+| Build Tool | Maven |
+| IDE | Eclipse / Spring Tools |
+| Version Control | Git and GitHub |
 
-### Backend
-- Java 17
-- Spring Boot 3.2.5
-- Spring MVC
-- Spring Data JPA
+## 3. Project Architecture
 
-### Database
-- MySQL
+The application follows a layered architecture:
 
-### Development Tools
-- Eclipse IDE
+- **Presentation Layer:** Handles user requests and displays application pages.
+- **Controller Layer:** Handles incoming requests.
+- **Business Layer:** Processes booking and bus-related operations.
+- **Persistence Layer:** Communicates with the database.
+- **Entity Layer:** Represents bus and booking details.
+- **Database Layer:** MySQL stores application data.
+
+## 4. Database Setup
+
+### Prerequisites
+
+- JDK 17 or later
+- MySQL 8
+- Eclipse IDE or Spring Tools
 - Maven
-- MySQL Workbench
-- Git
-- GitHub
 
-## Database & Environment Setup
+### Create the Database
 
-### Step 1: Install Requirements
+Start MySQL and execute:
 
-Install the following software:
-
-- JDK 17
-- MySQL Server
-- MySQL Workbench
-- Eclipse IDE
-- Git
-
-### Step 2: Create Database
-
-1. Open MySQL Workbench.
-2. Connect to your MySQL server.
-3. Open the `database/schema.sql` file from the project.
-4. Execute the SQL script.
-5. The database `bus_booking_db` and its required tables will be created.
-
-### Step 3: Configure Database Connection
-
-Open:
-
-`src/main/resources/application.properties`
-
-Configure your MySQL connection details.
-
-Example:
-
-```properties
-spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/bus_booking_db}
-spring.datasource.username=${DB_USER:root}
-spring.datasource.password=${DB_PASS}
+```sql
+CREATE DATABASE bus_booking;
 ```
 
-Set the following environment variables:
+The application should be configured to connect to this database using the settings in `application.properties`.
 
-- `DB_URL` – MySQL database connection URL.
-- `DB_USER` – MySQL username.
-- `DB_PASS` – MySQL password.
+### Configure Database Connection
 
-**Important:** Never upload your actual database password or other sensitive credentials to GitHub.
+Example configuration:
 
-## How to Run the Project
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/bus_booking
+spring.datasource.username=root
+spring.datasource.password=YOUR_PASSWORD
+```
 
-### Step 1: Clone Repository
+**Security:** Do not upload actual database passwords or other secrets to GitHub.
 
-Open Git Bash and execute:
+## 5. How to Run the Project Locally
+
+1. Install JDK 17 or later and MySQL.
+2. Clone the GitHub repository:
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-### Step 2: Open Project
+3. Open Eclipse or Spring Tools.
+4. Select **File → Import → Maven → Existing Maven Projects**.
+5. Select the cloned project folder and click Finish.
+6. Configure the MySQL database connection.
+7. Make sure MySQL is running.
+8. Locate the main Spring Boot application class.
+9. Right-click and select **Run As → Spring Boot App**.
+10. Open the application in your browser:
 
-1. Open Eclipse IDE.
-2. Select File → Import.
-3. Choose Maven → Existing Maven Projects.
-4. Select the downloaded project folder.
-5. Click Finish.
-
-### Step 3: Configure Database
-
-1. Start MySQL Server.
-2. Execute the database SQL script.
-3. Configure the database username and password.
-4. Make sure the database connection is working.
-
-### Step 4: Run Application
-
-1. Open `BusBookingApplication.java`.
-2. Right-click the file.
-3. Select Run As → Java Application.
-4. Wait for the Spring Boot application to start.
-
-### Step 5: Open Application
-
-Open your web browser and visit:
-
-`http://localhost:8080`
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/v1/routes` | Get all available routes |
-| GET | `/api/v1/buses/search` | Search available buses |
-| GET | `/api/v1/buses/{busNumber}/seats` | View bus seat details |
-| POST | `/api/v1/bus-bookings` | Create a new booking |
-| POST | `/api/v1/bus-bookings/batch` | Create multiple bookings |
-| GET | `/api/v1/bus-bookings` | Get all bookings |
-| GET | `/api/v1/bus-bookings/{id}` | Get booking by ID |
-| PUT | `/api/v1/bus-bookings/{id}` | Update booking details |
-| DELETE | `/api/v1/bus-bookings/{id}` | Cancel a booking |
-| GET | `/api/v1/bus-bookings/reports/route` | Filter bookings by route |
-| GET | `/api/v1/bus-bookings/reports/date` | Filter bookings by date |
-| GET | `/api/v1/bus-bookings/reports/passenger` | Filter bookings by passenger |
-
-## Core Modules
-
-1. **Bus Search Module:** Searches buses based on source, destination, and travel date.
-2. **Route Management Module:** Manages available bus routes.
-3. **Seat Selection Module:** Displays seat layouts and available seats.
-4. **Booking Module:** Handles ticket booking and booking details.
-5. **Booking Management Module:** Allows users to view, update, and cancel bookings.
-6. **Report Module:** Generates booking reports based on different search criteria.
-7. **Validation Module:** Checks booking information and prevents duplicate seat reservations.
-
-## Validation Rules
-
-- Source and destination must be different.
-- Travel date must be today or a future date.
-- Seat number must be between 1 and 50.
-- The same seat cannot be booked twice on the same bus for the same travel date.
-- The selected bus must operate on the chosen route.
-- A bus that has already departed cannot be booked for the current day.
-- Required booking details must be provided.
-- Multiple-seat booking transactions are processed together.
-
-## Application Screenshots
-
-The following screenshots demonstrate the main functionalities of the Bus Booking System.
-
-Create a folder named `screenshots` in your GitHub repository and add your application screenshots.
-
-### 1. Home Page
-
-![Home Page](screenshots/home-page.png)
-
-### 2. Bus Search Page
-
-![Bus Search](screenshots/bus-search.png)
-
-### 3. Seat Selection Page
-
-![Seat Selection](screenshots/seat-selection.png)
-
-### 4. Ticket Booking Page
-
-![Ticket Booking](screenshots/ticket-booking.png)
-
-### 5. Booking Details Page
-
-![Booking Details](screenshots/booking-details.png)
-
-### 6. Booking Reports Page
-
-![Booking Reports](screenshots/booking-reports.png)
-
-*Replace these image paths with your actual screenshots. Do not leave placeholder images in the final submission.*
-
-## Live Demo
-
-**Application URL:** Not deployed yet.
-
-If the application is deployed, add its public URL here.
-
-## GitHub Repository
-
-**Project Name:** Bus Booking System
-
-**Repository Visibility:** Public
-
-**Documentation:** README.md
-
-## .gitignore
-
-The project should include a `.gitignore` file to prevent unnecessary files from being uploaded.
-
-Example:
-
-```gitignore
-target/
-bin/
-build/
-*.class
-*.jar
-*.war
-.settings/
-.project
-.classpath
-.idea/
-.vscode/
-*.iml
-.DS_Store
-.env
-application-local.properties
+```text
+http://localhost:8080
 ```
 
-Do not commit database passwords, private credentials, or unnecessary generated files.
+## 6. Built-in Booking Rules and Validations
+
+- Users can search for buses using journey details.
+- Users can select available seats.
+- Booking information is stored in the MySQL database.
+- The system validates required booking details.
+- The total booking amount is calculated based on the selected seats and applicable ticket price.
+- Already-booked seats should not be available for another booking.
+- Users can view, update or cancel their bookings.
+
+*Note: Confirm the exact seat limits, fare rules and validation behaviour against your project source code.*
+
+## 7. REST API Endpoints
+
+The application provides backend operations for bus and booking management.
+
+| Operation | HTTP Method | Purpose |
+|---|---|---|
+| Add booking | POST | Create a new booking |
+| Display bookings | GET | View all bookings |
+| Get booking by ID | GET | View a particular booking |
+| Update booking | PUT | Modify booking details |
+| Cancel booking | DELETE | Cancel a booking |
+| Search buses | GET | Find buses using journey details |
+
+*Note: Replace these operation descriptions with the exact endpoint paths and HTTP status codes from your controllers.*
+
+## 8. Live Demo
+
+**Deployed Application:** Not deployed yet.
+
+**GitHub Repository:** Add your public GitHub repository URL here.
+
+**Deployment Platform:** To be updated after deployment.
+
+## 9. Screenshots
+
+The following screenshots demonstrate the main features of the Bus Booking System.
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Bus Search
+![Bus Search](screenshots/bus-search.png)
+
+### Available Buses
+![Available Buses](screenshots/available-buses.png)
+
+### Seat Selection
+![Seat Selection](screenshots/seat-selection.png)
+
+### Ticket Booking
+![Ticket Booking](screenshots/ticket-booking.png)
+
+### Booking Details
+![Booking Details](screenshots/booking-details.png)
+
+### Booking Reports
+![Booking Reports](screenshots/booking-reports.png)
+
+## 10. Project Resources
+
+- **Frontend files:** HTML, CSS, JavaScript and Bootstrap resources.
+- **Backend files:** Java and Spring Boot source code.
+- **Database configuration:** `src/main/resources/application.properties`
+- **Maven configuration:** `pom.xml`
+- **Screenshots:** `screenshots/`
+
+## 11. Author Details
+
+**Name:** ADITYA B HARAKUNI
+
+**USN / Roll Number:** 4AL24CS012
+
+---
+
+**Bus Booking System | Academic Project**
