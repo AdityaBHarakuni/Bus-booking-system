@@ -124,11 +124,10 @@ The application provides backend operations for bus and booking management.
 
 ## 8. Live Demo
 
-**Deployed Application:** Not deployed yet.
+**Deployed Application:** https://bus-booking-system-tztr.onrender.com/
 
-**GitHub Repository:** Add your public GitHub repository URL here.
+**GitHub Repository:**  (https://github.com/AdityaBHarakuni/Bus-booking-system)
 
-**Deployment Platform:** To be updated after deployment.
 
 ## 9. Screenshots
 
