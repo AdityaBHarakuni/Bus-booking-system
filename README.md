@@ -68,7 +68,7 @@ Example configuration:
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/bus_booking
 spring.datasource.username=root
-spring.datasource.password=YOUR_PASSWORD
+spring.datasource.password=root
 ```
 
 **Security:** Do not upload actual database passwords or other secrets to GitHub.
